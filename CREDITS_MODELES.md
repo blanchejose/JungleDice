@@ -22,6 +22,12 @@ Les modèles ont été importés en résolution 1k. Les matériaux des feuilles 
 | dead_tree_trunk_02 | Dead Tree Trunk 02 | Jenelle van Heerden, Rico Cilliers | https://polyhaven.com/a/dead_tree_trunk_02 |
 | brown_mud_leaves_01 | Brown Mud Leaves 01 (texture du sol) | Rob Tuytel | https://polyhaven.com/a/brown_mud_leaves_01 |
 | brown_mud | Brown Mud (texture du chemin et des berges) | Rob Tuytel | https://polyhaven.com/a/brown_mud |
+| stone_block_wall | Stone Block Wall (murs des arènes et du temple) | Amal Kumar | https://polyhaven.com/a/stone_block_wall |
+| mossy_cobblestone | Mossy Cobblestone (sol des arènes et parvis) | Sơn Nguyễn | https://polyhaven.com/a/mossy_cobblestone |
+| mossy_rock | Mossy Rock (mousse sur les pierres) | Rob Tuytel | https://polyhaven.com/a/mossy_rock |
+| ceramic_pot | Ceramic Pot (braseros) | Aron Łyczek | https://polyhaven.com/a/ceramic_pot |
+| antique_ceramic_vase_01 | Antique Ceramic Vase 01 (jarres du temple) | James Ray Cock | https://polyhaven.com/a/antique_ceramic_vase_01 |
+| brass_vase_01 | Brass Vase 01 (idole d'or du sanctuaire) | Rico Cilliers | https://polyhaven.com/a/brass_vase_01 |
 
 ## Autres packs
 
