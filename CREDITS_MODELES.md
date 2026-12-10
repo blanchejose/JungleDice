@@ -35,3 +35,10 @@ Les modèles ont été importés en résolution 1k. Les matériaux des feuilles 
 |---|---|---|
 | `Content/Jungle/Nature/PN_Fern` | fougères fern_01_01, fern_02_01, fern_05_01 | à compléter |
 | `Content/Jungle/Nature/HighPoly_Tree_Model` | arbre SM_HP_Tree | à compléter |
+
+## Armes
+
+| Dossier | Modèle | Auteur | Licence | Source |
+|---|---|---|---|---|
+| `Content/Jungle/Armes/Pistolet_A` | Pistol (pistolet du joueur) | Quaternius | CC0 (domaine public) | https://poly.pizza/m/J3i9KDQ3kt |
+| `Content/Jungle/Armes/FusilAssaut` | Assault Rifle (fusil du chasseur) | Quaternius | CC0 (domaine public) | https://poly.pizza/m/Bgvuu4CUMV |
