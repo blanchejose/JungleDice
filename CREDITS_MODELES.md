@@ -33,5 +33,5 @@ Les modèles ont été importés en résolution 1k. Les matériaux des feuilles 
 
 | Dossier | Contenu utilisé | Source |
 |---|---|---|
-| `Content/PN_Fern` | fougères fern_01_01, fern_02_01, fern_05_01 | à compléter |
-| `Content/HighPoly_Tree_Model` | arbre SM_HP_Tree | à compléter |
+| `Content/Jungle/Nature/PN_Fern` | fougères fern_01_01, fern_02_01, fern_05_01 | à compléter |
+| `Content/Jungle/Nature/HighPoly_Tree_Model` | arbre SM_HP_Tree | à compléter |
