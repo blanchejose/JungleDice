@@ -22,3 +22,11 @@ Les extraits ont été découpés et leur volume égalisé. Le cri « JUMANJI ! 
 | S_Victoire | Success Fanfare Trumpets.mp3 by FunWithSound | FunWithSound | https://freesound.org/people/FunWithSound/sounds/456966/ |
 | S_Signal | hint.wav by dland | dland | https://freesound.org/people/dland/sounds/320181/ |
 | S_Clic | SFX UI Button Click by suntemple | suntemple | https://freesound.org/people/suntemple/sounds/253168/ |
+
+## Sons d'OpenGameArt
+
+| Son du jeu | Titre original | Auteur | Licence | Source |
+|---|---|---|---|---|
+| S_Mort_Chasseur | Death sounds (fichier 6.ogg) | Exewin | CC0 (domaine public) | https://opengameart.org/content/death-sounds-0 |
+| S_Jaguar_Charge | Jaguar Saw | AntumDeluge, d'après une vidéo d'About Zoos | **CC BY 3.0** (attribution obligatoire) | https://opengameart.org/node/132685 (vidéo d'origine : https://www.youtube.com/watch?v=VJ0RCZXu0v4) |
+| S_Jaguar_Mort | Jaguar Saw, joué plus grave (hauteur 0,7) | AntumDeluge, d'après une vidéo d'About Zoos | **CC BY 3.0** (attribution obligatoire) | https://opengameart.org/node/132685 |

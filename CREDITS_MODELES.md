@@ -36,6 +36,13 @@ Les modèles ont été importés en résolution 1k. Les matériaux des feuilles 
 | `Content/Jungle/Nature/PN_Fern` | fougères fern_01_01, fern_02_01, fern_05_01 | à compléter |
 | `Content/Jungle/Nature/HighPoly_Tree_Model` | arbre SM_HP_Tree | à compléter |
 
+## Personnages et animaux
+
+| Dossier | Contenu | Source |
+|---|---|---|
+| `Content/Jungle/Personnages/Ninja`, `Policier`, `Mixamo` | personnages Ch24 (ninja) et Ch15 (policier), Y Bot et animations | [Mixamo](https://www.mixamo.com) (Adobe), licence d'utilisation gratuite de Mixamo |
+| `Content/Fab/Leopard_Hybrid_A1` | léopard des neiges, utilisé comme jaguar (texture recolorée, animations générées par script) | [Fab](https://www.fab.com), licence standard de Fab |
+
 ## Armes
 
 | Dossier | Modèle | Auteur | Licence | Source |
