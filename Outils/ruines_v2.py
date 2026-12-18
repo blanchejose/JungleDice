@@ -111,9 +111,9 @@ def feu(label, x, y, z, dossier):
     c.set_editor_property("attenuation_radius", 450.0); c.set_editor_property("cast_shadows", False)
     l.set_actor_label(label); l.tags = [TAG]; l.set_folder_path(dossier); return l
 
-VASE = N + "antique_ceramic_vase_01/antique_ceramic_vase_01_1k/StaticMeshes/antique_ceramic_vase_01_1k"
-POT = N + "ceramic_pot/ceramic_pot_1k/StaticMeshes/ceramic_pot_1k"
-OR = N + "brass_vase_01/brass_vase_01_1k/StaticMeshes/brass_vase_01_1k"
+VASE = N + "antique_ceramic_vase_01/antique_ceramic_vase_01_1k"
+POT = N + "ceramic_pot/ceramic_pot_1k"
+OR = N + "brass_vase_01/brass_vase_01_1k"
 
 # ---------------- arenes ----------------
 # v3 (2026-12-10) : arenes agrandies pour un vrai combat ; les murs de pierre bloquent eux-memes
@@ -289,7 +289,7 @@ for i, (z0, h, lg, pf) in enumerate(ETAGES[:3]):                            # ja
         objet("Temple_JarreEtage%d_%d" % (i, sgn), VASE, TX + sgn * (lg / 2 - 60), FOND - pf + 25, z0 + h, 1.4, dossier=DOS_T)
 feu("Temple_FeuSanctuaire", TX, SY1 - 120, haut + 170, DOS_T)
 # la jungle reprend le temple : plantes sur les gradins et au pied
-def nat(nom, sub): return N + "%s/%s_1k/StaticMeshes/%s" % (nom, nom, sub)
+def nat(nom, sub): return N + "%s/%s" % (nom, sub)
 PLANTES = [nat("fern_02", "fern_02_" + c) for c in "abcd"] + [nat("anthurium_botany_01", "anthurium_botany_01_" + c) for c in "abc"]
 for i, (z0, h, lg, pf) in enumerate(ETAGES):
     for k in range(7 - i):

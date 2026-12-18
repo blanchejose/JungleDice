@@ -120,8 +120,8 @@ def poser(label, mesh_path, x, y, s, dz=0, yaw=None, dossier="Rochers", collisio
     a.set_actor_location(V(x - s * (o.x * math.cos(ry) - o.y * math.sin(ry)), y - s * (o.x * math.sin(ry) + o.y * math.cos(ry)), hauteur(x, y) + dz), False, True)
     if not collision: a.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     return a
-RM = N + "rock_moss_set_02/rock_moss_set_02_1k/StaticMeshes/rock_moss_set_02_rock%02d"
-ROCHERS = [RM % i for i in range(7, 14)]
+RM = N + "rock_moss_set_02/rock_moss_set_02_rock%02d"
+ROCHERS = [RM % i for i in range(7, 13)]
 for i, y in enumerate((170, 300, 430, 560, 680)):                 # gue : pierres qui depassent de l'eau
     poser("Gue_%d" % (i + 1), random.choice(ROCHERS), -2000 + random.uniform(-30, 30), y, 1.0, dz=-5)
 k = 0
@@ -133,8 +133,8 @@ for seg in range(len(RIVIERE) - 1):                                # rochers mou
         cote = random.choice((-1, 1)); x += nx * cote * random.uniform(230, 300); y += ny * cote * random.uniform(230, 300)
         if abs(x + 2000) < 350 or abs(x) > 2900 or abs(y) > 2900: continue
         if d_arene(x, y) < 160 or d_chemin(x, y) < 140 or d_plat(x, y) < 60: continue
-        k += 1; poser("Berge_Rocher%d" % k, random.choice(ROCHERS + [N + "boulder_01/boulder_01_1k/StaticMeshes/boulder_01_1k"]), x, y, random.uniform(1.0, 1.8), dz=-15)
-TR = N + "dead_tree_trunk_02/dead_tree_trunk_02_1k/StaticMeshes/dead_tree_trunk_02_1k"
+        k += 1; poser("Berge_Rocher%d" % k, random.choice(ROCHERS + [N + "boulder_01/boulder_01_1k"]), x, y, random.uniform(1.0, 1.8), dz=-15)
+TR = N + "dead_tree_trunk_02/dead_tree_trunk_02_1k"
 for i, (x, y) in enumerate(((-900, -350), (-400, -1500), (-2350, 300), (-900, 1250), (-2700, 2300), (600, -900), (-300, 2200))):
     if d_arene(x, y) < 200 or d_chemin(x, y) < 150: continue
     poser("Tronc_Couche%d" % (i + 1), TR, x, y, random.uniform(1.0, 1.4), dz=-10, dossier="Troncs")
@@ -149,15 +149,15 @@ def type_foliage(mesh_path, collision):
         b = mesh.get_editor_property("body_setup")
         if b: b.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE); EAL.save_loaded_asset(mesh, False)
     EAL.save_loaded_asset(ft, False); return ft
-def nat(nom, sub): return N + "%s/%s_1k/StaticMeshes/%s" % (nom, nom, sub)
+def nat(nom, sub): return N + "%s/%s" % (nom, sub)
 ARBRES = [type_foliage(nat("island_tree_0%d" % i, "island_tree_0%d_1k" % i), True) for i in (1, 2, 3)] + \
          [type_foliage(nat("tree_small_02", "tree_small_02_1k"), True)]
-GEANT = [type_foliage("/Game/Jungle/Nature/HighPoly_Tree_Model/Meshes/SM_HP_Tree", True)]
+GEANT = [type_foliage("/Game/Jungle/Nature/HighPoly_Tree_Model/SM_HP_Tree", True)]
 CALATHEA = [type_foliage(nat("calathea_orbifolia_01", "calathea_orbifolia_01_" + c), False) for c in "abc"]
 ANTHURIUM = [type_foliage(nat("anthurium_botany_01", "anthurium_botany_01_" + c), False) for c in ("a", "b", "c")] + \
             [type_foliage(nat("anthurium_botany_01", "anthurium_botany_04_d"), False)]
 FOUGERE = [type_foliage(nat("fern_02", "fern_02_" + c), False) for c in "abcd"] + \
-          [type_foliage("/Game/Jungle/Nature/PN_Fern/Meshes/fern_0%d_01" % i, False) for i in (1, 2, 5)]
+          [type_foliage("/Game/Jungle/Nature/PN_Fern/fern_0%d_01" % i, False) for i in (1, 2, 5)]
 PACHIRA = [(type_foliage(nat("pachira_aquatica_01", "pachira_aquatica_01_bark_" + c), False),
             type_foliage(nat("pachira_aquatica_01", "pachira_aquatica_01_leaves_" + c), False)) for c in "acd"]
 
