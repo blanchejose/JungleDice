@@ -250,11 +250,24 @@ pt.set_actor_label("Temple_Porte"); pt.tags = [TAG]; pt.set_folder_path(DOS_T)
 bloc("Sanctuaire_Toit", TX, (SY0 + SY1) / 2, haut + SH, SL + 60, SY1 - SY0 + 50, 40, dossier=DOS_T)
 bloc("Sanctuaire_Toit2", TX, (SY0 + SY1) / 2 + 10, haut + SH + 40, SL - 60, SY1 - SY0 - 10, 50, dossier=DOS_T)
 bloc("Sanctuaire_Crete", TX, (SY0 + SY1) / 2 + 20, haut + SH + 90, SL - 160, 40, 130, dossier=DOS_T)
-# grand escalier central (marches praticables) + rampes laterales inclinees
-Y_BAS = 2470; Y_HAUT = FOND - ETAGES[-1][3]; NM = 20; LE = 240
+# grand escalier central + rampes laterales inclinees
+# Il commence juste apres la sortie de l'arene 2 (mur nord a y=2309) pour etre le moins raide possible.
+# Les marches ne bloquent pas le joueur : il marche sur une rampe invisible qui passe par le nez des marches
+# (pente 47,7 deg, praticable car BP_Joueur a WalkableFloorAngle = 50).
+Y_BAS = 2340; Y_HAUT = FOND - ETAGES[-1][3]; NM = 24; LE = 240
 for i in range(NM):
     zt = haut * (i + 1) / NM; y0 = Y_BAS + (Y_HAUT - Y_BAS) * i / NM
-    bloc("Temple_Marche%02d" % i, TX, (y0 + Y_HAUT + 40) / 2, -10, LE, Y_HAUT + 40 - y0, zt + 10, dossier=DOS_T)
+    m_ = bloc("Temple_Marche%02d" % i, TX, (y0 + Y_HAUT + 40) / 2, -10, LE, Y_HAUT + 40 - y0, zt + 10, dossier=DOS_T)
+    m_.static_mesh_component.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_IGNORE)
+pas = (Y_HAUT - Y_BAS) / NM
+y_a, y_b = Y_BAS - pas, Y_BAS + pas * (NM - 1)                              # du sol au nez de la derniere marche
+p_ = math.atan2(haut, y_b - y_a); L_ = math.hypot(haut, y_b - y_a); EP_ = 20
+rp = EA.spawn_actor_from_object(CUBE, V(TX, (y_a + y_b) / 2 + math.sin(p_) * EP_ / 2, haut / 2 - math.cos(p_) * EP_ / 2), R(pitch=math.degrees(p_), yaw=90))
+rp.set_actor_scale3d(V(L_ / 100.0, LE / 100.0, EP_ / 100.0)); rp.set_actor_label("Temple_EscalierRampe"); rp.tags = [TAG]; rp.set_folder_path(DOS_T)
+c_ = rp.static_mesh_component
+c_.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
+c_.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_BLOCK)
+c_.set_editor_property("hidden_in_game", True); c_.set_editor_property("cast_shadow", False); rp.set_actor_hidden_in_game(True)
 pente = math.degrees(math.atan2(haut, Y_HAUT - Y_BAS)); lr = math.hypot(haut, Y_HAUT - Y_BAS)
 for sgn in (-1, 1):                                                         # rampes inclinees le long de l'escalier
     bloc("Temple_Rampe%d" % sgn, TX + sgn * (LE / 2 + 30), (Y_BAS + Y_HAUT) / 2, haut / 2 - 30, lr + 20, 60, 60, yaw=90, pitch=pente, dossier=DOS_T)
@@ -306,8 +319,8 @@ for a in EA.get_all_level_actors():
         # la zone de depot des gemmes passe dans le sanctuaire, devant l'idole (on y entre par la porte, qui exige 10 gemmes)
         a.set_actor_location(V(TX, SY0 + 85, haut), False, False)
         for c in a.get_components_by_class(unreal.BoxComponent): c.set_box_extent(V(SL / 2 - 70, 75, 120))
-        for c in a.get_components_by_class(unreal.TextRenderComponent):
-            c.set_editor_property("relative_location", V(0, -40, 205)); c.set_editor_property("world_size", 24.0)
+        for c in a.get_components_by_class(unreal.TextRenderComponent):                  # au-dessus de l'idole, devant elle
+            c.set_editor_property("relative_location", V(0, 15, 253)); c.set_editor_property("world_size", 14.0)
         print("temple BP : socle et statue caches, zone de depot dans le sanctuaire")
 
 print("niveau sauve", unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level())

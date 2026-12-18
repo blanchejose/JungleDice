@@ -11,7 +11,6 @@ ZONES = {
     "Z2": dict(c=(-1800, 1620), demi=650, entree=(0, -650), sortie=(0, 650), apparition=(0, -250),
                table=[2, 2, 2, 2, 3, 3], gemmes=[(-520, 520), (520, 0), (-520, -520)], coffre=(520, 520), de_z=420),
 }
-TOTEM = (-1850, 830)
 
 par_label = {a.get_actor_label(): a for a in EA.get_all_level_actors()}
 for a in list(par_label.values()):
@@ -50,7 +49,6 @@ for zn, z in ZONES.items():
     nv.set_actor_label(zn + "_Navigation"); nv.tags = [TAG]; nv.set_folder_path("Jeu")
     print(zn, "place : arene", ar.get_actor_location(), "zone", d - 110)
 
-par_label["Totem_Zone2"].set_actor_location(V(TOTEM[0], TOTEM[1], 0), False, False)
 w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 unreal.SystemLibrary.execute_console_command(w, "RebuildNavigation")
 print("niveau sauve", unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level())
