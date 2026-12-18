@@ -6,9 +6,9 @@ V = unreal.Vector
 TAG = "JeuArenes"
 
 ZONES = {
-    "Z1": dict(c=(-1500, -1650), demi=800, entree=(800, 0), sortie=(0, 800), apparition=(-690, -650),
+    "Z1": dict(c=(-1500, -1650), demi=800, entree=(800, 0), sortie=(0, 800),
                table=[1, 2, 2, 2, 2, 3], gemmes=[(-700, 700), (-700, -700), (100, -380)], coffre=(0, -700), de_z=300),
-    "Z2": dict(c=(-1800, 1620), demi=650, entree=(0, -650), sortie=(0, 650), apparition=(0, -250),
+    "Z2": dict(c=(-1800, 1620), demi=650, entree=(0, -650), sortie=(0, 650),
                table=[2, 2, 2, 2, 3, 3], gemmes=[(-520, 520), (520, 0), (-520, -520)], coffre=(520, 520), de_z=420),
 }
 
@@ -27,8 +27,9 @@ for zn, z in ZONES.items():
     ar.set_actor_location(V(cx, cy, 50), False, False)
     ar.set_editor_property("TransformEntree", tr(ar.get_editor_property("TransformEntree"), z["entree"][0], z["entree"][1], 100))
     ar.set_editor_property("TransformSortie", tr(ar.get_editor_property("TransformSortie"), z["sortie"][0], z["sortie"][1], 100))
-    ar.set_editor_property("PositionApparition", V(z["apparition"][0], z["apparition"][1], 50))
-    ar.set_editor_property("TableRhinos", z["table"])
+    # nombre d'ennemis selon le de : regle sur le composant Apparition de l'arene
+    app = [c for c in ar.get_components_by_class(unreal.ActorComponent) if c.get_name() == "Apparition"][0]
+    app.modify(); app.set_editor_property("NombreParDe", z["table"])
     for c in ar.get_components_by_class(unreal.BoxComponent):
         if c.get_name() == "ZoneEntree":
             c.modify(); c.set_box_extent(V(d - 110, d - 110, 150))
@@ -37,8 +38,6 @@ for zn, z in ZONES.items():
         n = c.get_name()
         if n in ("LianesEntree", "LianesSortie"):
             c.modify(); c.set_relative_transform(ar.get_editor_property("Transform" + ("Entree" if n == "LianesEntree" else "Sortie")), False, False)
-        if n == "SpawnRhino":
-            c.modify(); c.set_relative_location(ar.get_editor_property("PositionApparition"), False, False)
     par_label[zn + "_De"].set_actor_location(V(cx, cy, z["de_z"]), False, False)
     for i, (gx, gy) in enumerate(z["gemmes"]):
         par_label["%s_Gemme%d" % (zn, i + 1)].set_actor_location(V(cx + gx, cy + gy, 0), False, False)

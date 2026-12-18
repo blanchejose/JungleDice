@@ -177,7 +177,7 @@ for zn, (cx, cy, DEMI, portes) in ARENES.items():
 
 # ---------------- interieur de la zone 1 : ruines ouvertes (couvertures) ----------------
 # Coordonnees relatives au centre. Entree a l'est (x=+800), sortie au nord (y=+800), ennemis a l'ouest (x=-650).
-# Les murets (220 cm) cachent le joueur des balles ; les allees restent libres pour les charges du rhino.
+# Les murets (220 cm) cachent le joueur des balles ; les allees restent libres pour les charges du jaguar.
 cx, cy, DEMI, _ = ARENES["Z1"]; dos = "Ruines/Arene_Z1/Couvertures"
 MURETS_Z1 = [  # (x, y, longueur, orientation : 0 = le long de X, 90 = le long de Y, hauteur)
     (380, -330, 360, 90, 220), (380, 330, 360, 90, 220),          # pres de l'entree : premier abri
